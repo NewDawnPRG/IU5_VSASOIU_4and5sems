@@ -1,0 +1,176 @@
+$date
+	Thu Dec 10 13:36:20 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module cu_tb $end
+$var wire 1 ! we_rf $end
+$var wire 3 " alu_ctrl [2:0] $end
+$var parameter 32 # OPCODE_WIDTH $end
+$var reg 1 $ clk $end
+$var reg 4 % opcode [3:0] $end
+$var reg 1 & rst $end
+$scope module dut $end
+$var wire 1 $ clk $end
+$var wire 4 ' opcode [3:0] $end
+$var wire 1 & rst $end
+$var parameter 32 ( OPCODE_WIDTH $end
+$var parameter 4 ) OP_MOV $end
+$var parameter 4 * OP_OR $end
+$var parameter 4 + OP_SUB $end
+$var parameter 2 , STATE_DECODE $end
+$var parameter 2 - STATE_EXECUTE $end
+$var parameter 2 . STATE_FETCH $end
+$var reg 3 / alu_ctrl [2:0] $end
+$var reg 2 0 current_state [1:0] $end
+$var reg 2 1 next_state [1:0] $end
+$var reg 1 ! we_rf $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 .
+b10 -
+b1 ,
+b1 +
+b10 *
+b11 )
+b100 (
+b100 #
+$end
+#0
+$dumpvars
+b1 1
+b0 0
+b0 /
+b0 '
+1&
+b0 %
+0$
+b0 "
+0!
+$end
+#5000
+1$
+#10000
+0$
+#15000
+b10 1
+b1 0
+1$
+b1 %
+b1 '
+0&
+#20000
+0$
+#25000
+b1 "
+b1 /
+1!
+b0 1
+b10 0
+1$
+#30000
+0$
+#35000
+b0 "
+b0 /
+0!
+b1 1
+b0 0
+1$
+#40000
+0$
+#45000
+b10 1
+b1 0
+1$
+b10 %
+b10 '
+#50000
+0$
+#55000
+b11 "
+b11 /
+1!
+b0 1
+b10 0
+1$
+#60000
+0$
+#65000
+b0 "
+b0 /
+0!
+b1 1
+b0 0
+1$
+#70000
+0$
+#75000
+b10 1
+b1 0
+1$
+b11 %
+b11 '
+#80000
+0$
+#85000
+b111 "
+b111 /
+1!
+b0 1
+b10 0
+1$
+#90000
+0$
+#95000
+b0 "
+b0 /
+0!
+b1 1
+b0 0
+1$
+#100000
+0$
+#105000
+b10 1
+b1 0
+1$
+b1111 %
+b1111 '
+#110000
+0$
+#115000
+b0 1
+b10 0
+1$
+#120000
+0$
+#125000
+b1 1
+b0 0
+1$
+#130000
+0$
+#135000
+b10 1
+b1 0
+1$
+#140000
+0$
+#145000
+b0 1
+b10 0
+1$
+#150000
+0$
+#155000
+b1 1
+b0 0
+1$
