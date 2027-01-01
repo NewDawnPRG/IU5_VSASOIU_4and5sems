@@ -1,0 +1,777 @@
+$date
+	Thu Dec 17 09:57:58 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module system_tb $end
+$var reg 1 ! clk $end
+$var reg 1 " rst $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$var wire 1 " rst $end
+$var wire 1 # we_rf $end
+$var wire 2 $ wb_sel [1:0] $end
+$var wire 32 % store_data [31:0] $end
+$var wire 4 & rs2 [3:0] $end
+$var wire 4 ' rs1 [3:0] $end
+$var wire 32 ( rom_instruction [31:0] $end
+$var wire 4 ) rf_read_addr2 [3:0] $end
+$var wire 4 * rd [3:0] $end
+$var wire 32 + ram_data_out [31:0] $end
+$var wire 10 , ram_addr [9:0] $end
+$var wire 1 - pc_write $end
+$var wire 10 . pc_addr [9:0] $end
+$var wire 4 / opcode [3:0] $end
+$var wire 1 0 mem_we $end
+$var wire 1 1 jump_en $end
+$var wire 1 2 ir_write $end
+$var wire 32 3 immediate [31:0] $end
+$var wire 1 4 halted $end
+$var wire 1 5 flag_z $end
+$var wire 1 6 flag_c $end
+$var wire 1 7 alu_src_imm $end
+$var wire 32 8 alu_result [31:0] $end
+$var wire 3 9 alu_ctrl [2:0] $end
+$var parameter 32 : DATA_WIDTH $end
+$var parameter 32 ; MEM_ADDR_WIDTH $end
+$var parameter 4 < OP_STORE_OFF $end
+$var parameter 4 = OP_STORE_RI $end
+$var parameter 32 > REG_ADDR_WIDTH $end
+$var reg 32 ? instruction_reg [31:0] $end
+$scope module cu_inst $end
+$var wire 1 ! clk $end
+$var wire 4 @ opcode [3:0] $end
+$var wire 1 " rst $end
+$var parameter 32 A OPCODE_WIDTH $end
+$var parameter 4 B OP_HALT $end
+$var parameter 4 C OP_JMP $end
+$var parameter 4 D OP_LDI $end
+$var parameter 4 E OP_LOAD_OFF $end
+$var parameter 4 F OP_LOAD_RI $end
+$var parameter 4 G OP_MOV $end
+$var parameter 4 H OP_NOP $end
+$var parameter 4 I OP_OR $end
+$var parameter 4 J OP_STORE_OFF $end
+$var parameter 4 K OP_STORE_RI $end
+$var parameter 4 L OP_SUB $end
+$var parameter 3 M STATE_EXECUTE $end
+$var parameter 3 N STATE_FETCH $end
+$var parameter 3 O STATE_HALT $end
+$var parameter 3 P STATE_MEM_READ $end
+$var parameter 3 Q STATE_MEM_WRITE $end
+$var parameter 2 R WB_ALU $end
+$var parameter 2 S WB_IMM $end
+$var parameter 2 T WB_MEM $end
+$var reg 3 U alu_ctrl [2:0] $end
+$var reg 1 7 alu_src_imm $end
+$var reg 3 V current_state [2:0] $end
+$var reg 1 4 halted $end
+$var reg 1 2 ir_write $end
+$var reg 1 1 jump_en $end
+$var reg 1 0 mem_we $end
+$var reg 3 W next_state [2:0] $end
+$var reg 1 - pc_write $end
+$var reg 10 X unused_addr [9:0] $end
+$var reg 2 Y wb_sel [1:0] $end
+$var reg 1 # we_rf $end
+$upscope $end
+$scope module data_ram_inst $end
+$var wire 10 Z addr [9:0] $end
+$var wire 1 ! clk $end
+$var wire 32 [ data_out [31:0] $end
+$var wire 1 0 we $end
+$var wire 32 \ data_in [31:0] $end
+$var parameter 32 ] ADDR_WIDTH $end
+$var parameter 32 ^ DATA_WIDTH $end
+$var parameter 42 _ DEPTH $end
+$var parameter 32 ` INIT_TEST_DATA $end
+$var integer 32 a i [31:0] $end
+$upscope $end
+$scope module datapath_inst $end
+$var wire 3 b alu_ctrl [2:0] $end
+$var wire 32 c alu_result_out [31:0] $end
+$var wire 1 7 alu_src_imm $end
+$var wire 1 ! clk $end
+$var wire 32 d imm_data [31:0] $end
+$var wire 32 e mem_data [31:0] $end
+$var wire 4 f read_addr1 [3:0] $end
+$var wire 4 g read_addr2 [3:0] $end
+$var wire 1 " rst $end
+$var wire 32 h store_data_out [31:0] $end
+$var wire 2 i wb_sel [1:0] $end
+$var wire 1 # we_rf $end
+$var wire 4 j write_addr [3:0] $end
+$var wire 32 k rf_data2 [31:0] $end
+$var wire 32 l rf_data1 [31:0] $end
+$var wire 1 5 flag_z $end
+$var wire 1 6 flag_c $end
+$var wire 32 m alu_result_wire [31:0] $end
+$var wire 32 n alu_b [31:0] $end
+$var parameter 32 o ADDR_WIDTH $end
+$var parameter 32 p DATA_WIDTH $end
+$var parameter 2 q WB_ALU $end
+$var parameter 2 r WB_IMM $end
+$var parameter 2 s WB_MEM $end
+$var reg 32 t writeback_data [31:0] $end
+$scope module alu_inst $end
+$var wire 3 u alu_ctrl [2:0] $end
+$var wire 32 v b [31:0] $end
+$var wire 1 5 flag_z $end
+$var wire 32 w a [31:0] $end
+$var parameter 3 x ALU_ADD $end
+$var parameter 3 y ALU_AND $end
+$var parameter 3 z ALU_CMP $end
+$var parameter 3 { ALU_NOT $end
+$var parameter 3 | ALU_OR $end
+$var parameter 3 } ALU_PASS_A $end
+$var parameter 3 ~ ALU_RSUB $end
+$var parameter 3 !" ALU_SUB $end
+$var parameter 32 "" DATA_WIDTH $end
+$var reg 1 6 flag_c $end
+$var reg 32 #" result [31:0] $end
+$var reg 33 $" tmp [32:0] $end
+$upscope $end
+$scope module rf_inst $end
+$var wire 1 ! clk $end
+$var wire 4 %" read_addr1 [3:0] $end
+$var wire 4 &" read_addr2 [3:0] $end
+$var wire 1 " rst $end
+$var wire 1 # we $end
+$var wire 4 '" write_addr [3:0] $end
+$var wire 32 (" write_data [31:0] $end
+$var wire 32 )" read_data2 [31:0] $end
+$var wire 32 *" read_data1 [31:0] $end
+$var parameter 32 +" ADDR_WIDTH $end
+$var parameter 32 ," DATA_WIDTH $end
+$var integer 32 -" i [31:0] $end
+$upscope $end
+$upscope $end
+$scope module pc_inst $end
+$var wire 1 ! clk $end
+$var wire 10 ." jump_addr [9:0] $end
+$var wire 1 1 jump_en $end
+$var wire 1 - pc_write $end
+$var wire 1 " rst $end
+$var parameter 32 /" ADDR_WIDTH $end
+$var reg 10 0" pc_out [9:0] $end
+$upscope $end
+$scope module rom_inst $end
+$var wire 10 1" addr [9:0] $end
+$var wire 32 2" instruction [31:0] $end
+$var parameter 32 3" ADDR_WIDTH $end
+$var parameter 32 4" DATA_WIDTH $end
+$var parameter 42 5" DEPTH $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10000000000 5"
+b100000 4"
+b1010 3"
+b1010 /"
+b100000 ,"
+b100 +"
+b100000 ""
+b1 !"
+b110 ~
+b111 }
+b11 |
+b100 {
+b101 z
+b10 y
+b0 x
+b1 s
+b10 r
+b0 q
+b100000 p
+b100 o
+b1 `
+b10000000000 _
+b100000 ^
+b1010 ]
+b1 T
+b10 S
+b0 R
+b11 Q
+b10 P
+b100 O
+b0 N
+b1 M
+b1 L
+b110 K
+b1000 J
+b10 I
+b0 H
+b11 G
+b101 F
+b111 E
+b100 D
+b1001 C
+b1111 B
+b100 A
+b100 >
+b110 =
+b1000 <
+b1010 ;
+b100000 :
+$end
+#0
+$dumpvars
+b1000010000000000000000001100100 2"
+b0 1"
+b0 0"
+b0 ."
+b10000 -"
+b0 *"
+b0 )"
+b0 ("
+b0 '"
+b0 &"
+b0 %"
+b0 $"
+b0 #"
+b0 w
+b0 v
+b0 u
+b0 t
+b0 n
+b0 m
+b0 l
+b0 k
+b0 j
+b0 i
+b0 h
+b0 g
+b0 f
+b0 e
+b0 d
+b0 c
+b0 b
+b10000000000 a
+b0 \
+b0 [
+b0 Z
+b0 Y
+b0 X
+b1 W
+b0 V
+b0 U
+b0 @
+b0 ?
+b0 9
+b0 8
+07
+06
+15
+04
+b0 3
+12
+01
+00
+b0 /
+b0 .
+1-
+b0 ,
+b0 +
+b0 *
+b0 )
+b1000010000000000000000001100100 (
+b0 '
+b0 &
+b0 %
+b0 $
+0#
+1"
+0!
+$end
+#5000
+b10000 -"
+1!
+#10000
+0!
+#15000
+b10000 -"
+1!
+#20000
+0!
+0"
+#25000
+b1100100 t
+b1100100 ("
+b10 $
+b10 Y
+b10 i
+1#
+b100 /
+b100 @
+b10 *
+b10 j
+b10 '"
+b1100100 3
+b1100100 d
+b1100100 ."
+b0 W
+02
+0-
+b1000010000000000000000001100100 ?
+b1 V
+b1000011000000000000000000000101 (
+b1000011000000000000000000000101 2"
+b1 .
+b1 0"
+b1 1"
+1!
+#30000
+0!
+#35000
+b0 t
+b0 ("
+b1 W
+1-
+12
+b0 $
+b0 Y
+b0 i
+0#
+b0 V
+1!
+#40000
+0!
+#45000
+b101 t
+b101 ("
+b11 *
+b11 j
+b11 '"
+b101 3
+b101 d
+b101 ."
+b10 $
+b10 Y
+b10 i
+1#
+02
+0-
+b0 W
+b1000011000000000000000000000101 ?
+b1 V
+b1000100000000000000000001001101 (
+b1000100000000000000000001001101 2"
+b10 .
+b10 0"
+b10 1"
+1!
+#50000
+0!
+#55000
+b0 t
+b0 ("
+b1 W
+1-
+12
+b0 $
+b0 Y
+b0 i
+0#
+b0 V
+1!
+#60000
+0!
+#65000
+b1001101 t
+b1001101 ("
+b100 *
+b100 j
+b100 '"
+b1001101 3
+b1001101 d
+b1001101 ."
+b10 $
+b10 Y
+b10 i
+1#
+02
+0-
+b0 W
+b1000100000000000000000001001101 ?
+b1 V
+b1010001001000000000000000000000 (
+b1010001001000000000000000000000 2"
+b11 .
+b11 0"
+b11 1"
+1!
+#70000
+0!
+#75000
+b0 t
+b0 ("
+b1 W
+1-
+12
+b0 $
+b0 Y
+b0 i
+0#
+b0 V
+1!
+#80000
+0!
+#85000
+b11001 +
+b11001 [
+b11001 e
+b1100100 ,
+b1100100 Z
+b1100100 t
+b1100100 ("
+05
+b1100100 8
+b1100100 c
+b1100100 m
+b1100100 #"
+b1100100 $"
+17
+b1100100 l
+b1100100 w
+b1100100 *"
+b101 /
+b101 @
+b1 *
+b1 j
+b1 '"
+b10 '
+b10 f
+b10 %"
+b0 3
+b0 d
+b0 ."
+b0 $
+b0 Y
+b0 i
+0#
+02
+0-
+b10 W
+b1010001001000000000000000000000 ?
+b1 V
+b1100100001000000000000000000000 (
+b1100100001000000000000000000000 2"
+b100 .
+b100 0"
+b100 1"
+1!
+#90000
+0!
+#95000
+b11001 t
+b11001 ("
+b1 $
+b1 Y
+b1 i
+1#
+17
+b0 W
+b10 V
+1!
+#100000
+0!
+#105000
+b1100100 t
+b1100100 ("
+b1 W
+1-
+12
+b0 $
+b0 Y
+b0 i
+07
+0#
+b0 V
+1!
+#110000
+0!
+#115000
+b1001101 %
+b1001101 \
+b1001101 h
+b1001101 k
+b1001101 )"
+b100 )
+b100 g
+b100 &"
+17
+02
+0-
+b11 W
+b110 /
+b110 @
+b100 *
+b100 j
+b100 '"
+b1110101001000000000000000000101 (
+b1110101001000000000000000000101 2"
+b101 .
+b101 0"
+b101 1"
+b1 V
+b1100100001000000000000000000000 ?
+1!
+#120000
+0!
+#125000
+b0 W
+10
+17
+b11 V
+1!
+#130000
+0!
+#135000
+b10110001 t
+b10110001 ("
+b10110001 ,
+b10110001 Z
+b10110001 $"
+05
+b10110001 8
+b10110001 c
+b10110001 m
+b10110001 #"
+b1001101 n
+b1001101 v
+1-
+12
+07
+00
+b1 W
+b0 V
+b0 +
+b0 [
+b0 e
+1!
+#140000
+0!
+#145000
+b1101001 t
+b1101001 ("
+b101000 +
+b101000 [
+b101000 e
+b1101001 ,
+b1101001 Z
+b0 %
+b0 \
+b0 h
+b0 k
+b0 )"
+b1101001 $"
+05
+b1101001 8
+b1101001 c
+b1101001 m
+b1101001 #"
+b0 )
+b0 g
+b0 &"
+b101 n
+b101 v
+b111 /
+b111 @
+b101 *
+b101 j
+b101 '"
+b101 3
+b101 d
+b101 ."
+b10 W
+17
+02
+0-
+b1110101001000000000000000000101 ?
+b1 V
+b10000101001000000000000000000101 (
+b10000101001000000000000000000101 2"
+b110 .
+b110 0"
+b110 1"
+1!
+#150000
+0!
+#155000
+b101000 t
+b101000 ("
+b0 W
+b1 $
+b1 Y
+b1 i
+1#
+17
+b10 V
+1!
+#160000
+0!
+#165000
+b1001101 +
+b1001101 [
+b1001101 e
+b1100100 ,
+b1100100 Z
+b1100100 $"
+05
+b1100100 8
+b1100100 c
+b1100100 m
+b1100100 #"
+b1100100 t
+b1100100 ("
+b0 n
+b0 v
+1-
+12
+b0 $
+b0 Y
+b0 i
+07
+0#
+b1 W
+b0 V
+1!
+#170000
+0!
+#175000
+b1101001 t
+b1101001 ("
+b101000 +
+b101000 [
+b101000 e
+b1101001 ,
+b1101001 Z
+b101000 %
+b101000 \
+b101000 h
+b101000 k
+b101000 )"
+b1101001 $"
+05
+b1101001 8
+b1101001 c
+b1101001 m
+b1101001 #"
+b101 )
+b101 g
+b101 &"
+b101 n
+b101 v
+b11 W
+17
+02
+0-
+b1000 /
+b1000 @
+b11110000000000000000000000000000 (
+b11110000000000000000000000000000 2"
+b111 .
+b111 0"
+b111 1"
+b1 V
+b10000101001000000000000000000101 ?
+1!
+#180000
+0!
+#185000
+10
+17
+b0 W
+b11 V
+1!
+#190000
+0!
+#195000
+b10001100 t
+b10001100 ("
+b0 +
+b0 [
+b0 e
+b10001100 ,
+b10001100 Z
+b10001100 $"
+05
+b10001100 8
+b10001100 c
+b10001100 m
+b10001100 #"
+b101000 n
+b101000 v
+b1 W
+1-
+12
+07
+00
+b0 V
+1!
+#200000
+0!
+#205000
+b0 t
+b0 ("
+b0 ,
+b0 Z
+b0 %
+b0 \
+b0 h
+b0 k
+b0 )"
+b0 $"
+15
+b0 8
+b0 c
+b0 m
+b0 #"
+b0 )
+b0 g
+b0 &"
+b0 l
+b0 w
+b0 *"
+b0 n
+b0 v
+b1111 /
+b1111 @
+b0 *
+b0 j
+b0 '"
+b0 '
+b0 f
+b0 %"
+b0 3
+b0 d
+b0 ."
+07
+02
+0-
+b100 W
+b11110000000000000000000000000000 ?
+b1 V
+bx (
+bx 2"
+b1000 .
+b1000 0"
+b1000 1"
+1!
+#210000
+0!
+#215000
+14
+b100 V
+1!
+#220000
+0!
+#225000
+1!
